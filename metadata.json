@@ -1,0 +1,8 @@
+{
+  "name": "Remix NetWatch v3 Workbench",
+  "description": "NetWatch v4 — офлайн-утиліта безпеки Windows 10/11 (x64): TCP/UDP-монітор, сканер 21 вектора автозапуску, NTFS ADS, Snapshots Diff, Safe Mode та WinRE/EFI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

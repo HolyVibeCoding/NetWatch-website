@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NetWatch v4 — офлайн-утиліта безпеки Windows 10/11 (x64)</title>
+    <meta
+      name="description"
+      content="NetWatch v4 для Windows 10/11 x64: TCP/UDP-монітор, сканер 21 вектора автозапуску, NTFS ADS, Snapshots Diff, Safe Mode та WinRE/EFI без інтернету."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="canonical" href="https://holyvibecoding.github.io/NetWatch/?lang=uk" />
+    <link rel="alternate" hreflang="uk" href="https://holyvibecoding.github.io/NetWatch/?lang=uk" />
+    <link rel="alternate" hreflang="ru" href="https://holyvibecoding.github.io/NetWatch/?lang=ru" />
+    <link rel="alternate" hreflang="en" href="https://holyvibecoding.github.io/NetWatch/?lang=en" />
+    <link rel="alternate" hreflang="x-default" href="https://holyvibecoding.github.io/NetWatch/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="NetWatch v4" />
+    <meta property="og:locale" content="uk_UA" />
+    <meta property="og:locale:alternate" content="ru_RU" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:title" content="NetWatch v4 — офлайн-утиліта безпеки Windows 10/11 (x64)" />
+    <meta
+      property="og:description"
+      content="NetWatch v4 для Windows 10/11 x64: TCP/UDP-монітор, сканер 21 вектора автозапуску, NTFS ADS, Snapshots Diff, Safe Mode та WinRE/EFI без інтернету."
+    />
+    <meta property="og:url" content="https://holyvibecoding.github.io/NetWatch/?lang=uk" />
+    <meta property="og:image" content="https://holyvibecoding.github.io/NetWatch/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="NetWatch v4 — Windows 10/11 x64 offline security utility" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="NetWatch v4 — офлайн-утиліта безпеки Windows 10/11 (x64)" />
+    <meta
+      name="twitter:description"
+      content="NetWatch v4 для Windows 10/11 x64: TCP/UDP-монітор, сканер 21 вектора автозапуску, NTFS ADS, Snapshots Diff, Safe Mode та WinRE/EFI без інтернету."
+    />
+    <meta name="twitter:image" content="https://holyvibecoding.github.io/NetWatch/og-image.png" />
+    <meta name="twitter:image:alt" content="NetWatch v4 — Windows 10/11 x64 offline security utility" />
+
+    <script type="application/ld+json" id="nw-jsonld-software">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "NetWatch v4",
+        "softwareVersion": "4.0.3",
+        "operatingSystem": "Windows 10, Windows 11 (x64)",
+        "applicationCategory": "SecurityApplication",
+        "inLanguage": "uk",
+        "description": "NetWatch v4 для Windows 10/11 x64: TCP/UDP-монітор, сканер 21 вектора автозапуску, NTFS ADS, Snapshots Diff, Safe Mode та WinRE/EFI без інтернету.",
+        "downloadUrl": "https://github.com/HolyVibeCoding/NetWatch/releases/tag/v4.0.3",
+        "codeRepository": "https://github.com/HolyVibeCoding/NetWatch",
+        "url": "https://holyvibecoding.github.io/NetWatch/?lang=uk",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+    <script type="application/ld+json" id="nw-jsonld-faq">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Чи потрібен інтернет для роботи NetWatch v4?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ні. NetWatch v4 працює повністю офлайн: аудит TCP/UDP-сокетів, 21 вектора автозапуску, NTFS ADS, hosts, Safe Mode та WinRE/EFI виконується локально без передачі даних."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Як перевірити справжність завантаженого .exe файлу?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Кожна збірка релізу v4.0.3 (Compact, Setup, WinRE) супроводжується точною контрольною сумою SHA-256. Звірте її у PowerShell командою Get-FileHash."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Чим відрізняються збірки Compact, Setup та WinRE?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Compact (1.4 MB) — портативний запуск без встановлення, Setup (48.7 MB) — повноцінний інсталятор Windows, WinRE (69.6 MB) — автономний образ для відновлення та перевірки EFI."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Чи безпечна перевірка розділу EFI та WinRE?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Так. Модуль WinRE / EFI монтує системний розділ у режимі лише для читання та перевіряє цифрові підписи bootmgfw.efi, BCD і Winre.wim без модифікації файлів."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Чому антивірус або Windows SmartScreen попереджає про файл?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "NetWatch аналізує сокети ядра, автозапуск, BCD та розділ EFI й розповсюджується як відкритий .exe без дорогого комерційного EV-підпису. Через це антивіруси інколи реагують хибно — звіряйте SHA-256 перед запуском."
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body class="bg-[#000000] text-[#FFFFFF] antialiased selection:bg-[#FFFFFF] selection:text-[#000000]">
+    <noscript>
+      <div style="background:#000;color:#fff;font-family:system-ui,sans-serif;padding:48px 24px;max-width:760px;margin:0 auto;line-height:1.6;">
+        <h1>NetWatch v4 — офлайн-утиліта безпеки Windows 10/11 (x64)</h1>
+        <p>
+          Локальний аудит TCP/UDP-сокетів, 21 вектора автозапуску, прихованих потоків NTFS ADS,
+          файлу hosts, Snapshots Diff, Safe Mode та перевірка підписів WinRE/EFI без підключення до мережі.
+        </p>
+        <p>
+          <a href="https://github.com/HolyVibeCoding/NetWatch/releases/tag/v4.0.3" style="color:#fff;text-decoration:underline;">
+            Завантажити реліз NetWatch v4.0.3 на GitHub
+          </a>
+        </p>
+      </div>
+    </noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
