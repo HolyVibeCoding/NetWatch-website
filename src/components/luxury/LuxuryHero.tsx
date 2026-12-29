@@ -74,6 +74,7 @@ export function LuxuryHero({ t }: LuxuryHeroProps) {
   }, []);
 
   const handlePointerMove = (e: PointerEvent<HTMLElement>) => {
+    if (e.pointerType !== 'mouse' || e.buttons !== 0) return;
     const el = sectionRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
@@ -149,6 +150,7 @@ export function LuxuryHero({ t }: LuxuryHeroProps) {
         <div
           className="relative mt-7 sm:mt-11 w-full max-w-[980px] select-none"
           style={{ perspective: '1400px' }}
+          onPointerDown={(e) => e.preventDefault()}
           onMouseDown={(e) => e.preventDefault()}
           onMouseLeave={() => setHoveredId(null)}
         >

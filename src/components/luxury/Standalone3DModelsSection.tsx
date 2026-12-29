@@ -26,14 +26,12 @@ function cubeFaceTransforms(half: number): string[] {
 function Large3DModelStage({
   variant,
   tilt,
-  isTracking,
 }: {
   variant: 'tesseract' | 'gyro' | 'monolith';
   tilt: { x: number; y: number };
-  isTracking: boolean;
 }) {
   const stageTransform = `rotateX(${tilt.x.toFixed(2)}deg) rotateY(${tilt.y.toFixed(2)}deg)`;
-  const resetTransition = isTracking ? 'none' : 'transform 220ms cubic-bezier(0.16, 1, 0.3, 1)';
+  const stageTransition = 'transform 180ms cubic-bezier(0.22, 1, 0.36, 1)';
 
   if (variant === 'tesseract') {
     const outerFaces = cubeFaceTransforms(58);
@@ -47,7 +45,7 @@ function Large3DModelStage({
       >
         <div
           className="relative flex items-center justify-center w-[170px] h-[170px] will-change-transform"
-          style={{ transform: stageTransform, transition: resetTransition, transformStyle: 'preserve-3d' }}
+          style={{ transform: stageTransform, transition: stageTransition, transformStyle: 'preserve-3d' }}
         >
           <div className="nw-ring-orbit absolute inset-0 rounded-full border border-dashed border-[#000000]/30" />
 
@@ -86,7 +84,7 @@ function Large3DModelStage({
       >
         <div
           className="relative flex items-center justify-center w-[160px] h-[160px] will-change-transform"
-          style={{ transform: stageTransform, transition: resetTransition, transformStyle: 'preserve-3d' }}
+          style={{ transform: stageTransform, transition: stageTransition, transformStyle: 'preserve-3d' }}
         >
           <div className="relative w-[144px] h-[144px] nw-gyro-spin" style={{ transformStyle: 'preserve-3d' }}>
             <div className="absolute inset-0 rounded-full border-2 border-[#000000]/85" />
@@ -129,7 +127,7 @@ function Large3DModelStage({
     >
       <div
         className="relative flex items-center justify-center w-[160px] h-[160px] will-change-transform"
-        style={{ transform: stageTransform, transition: resetTransition, transformStyle: 'preserve-3d' }}
+        style={{ transform: stageTransform, transition: stageTransition, transformStyle: 'preserve-3d' }}
       >
         <div className="relative w-[124px] h-[124px] nw-gyro-spin-alt" style={{ transformStyle: 'preserve-3d' }}>
           {plateOffsets.map((z, idx) => (
@@ -169,6 +167,7 @@ function Large3DModelStage({
 export function Standalone3DModelsSection({ t }: Standalone3DModelsSectionProps) {
   const stageRef = useRef<HTMLDivElement | null>(null);
   const pointerRafRef = useRef<number>(0);
+  const pressedRef = useRef<boolean>(false);
   const pendingTiltRef = useRef<{ idx: number | null; x: number; y: number }>({
     idx: null,
     x: 0,
@@ -214,8 +213,17 @@ export function Standalone3DModelsSection({ t }: Standalone3DModelsSectionProps)
     setHoveredId(inspectId);
   };
 
+  const handleCardPointerDown = (e: PointerEvent<HTMLDivElement>) => {
+    pressedRef.current = true;
+    e.preventDefault();
+  };
+
+  const handleCardPointerUp = () => {
+    pressedRef.current = false;
+  };
+
   const handleCardMove = (idx: number, e: PointerEvent<HTMLDivElement>) => {
-    if (e.pointerType !== 'mouse' || e.buttons !== 0) return;
+    if (e.pointerType !== 'mouse' || e.buttons !== 0 || pressedRef.current) return;
     const rect = e.currentTarget.getBoundingClientRect();
     const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
     const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
@@ -235,6 +243,7 @@ export function Standalone3DModelsSection({ t }: Standalone3DModelsSectionProps)
       window.cancelAnimationFrame(pointerRafRef.current);
       pointerRafRef.current = 0;
     }
+    pressedRef.current = false;
     pendingTiltRef.current = { idx: null, x: 0, y: 0 };
     setActiveCardIdx(null);
     setCardTilt({ x: 0, y: 0 });
@@ -283,6 +292,9 @@ export function Standalone3DModelsSection({ t }: Standalone3DModelsSectionProps)
                 key={card.id}
                 data-testid={`standalone-3d-${card.id}`}
                 tabIndex={0}
+                onPointerDown={handleCardPointerDown}
+                onPointerUp={handleCardPointerUp}
+                onPointerCancel={handleCardPointerUp}
                 onMouseDown={(e) => e.preventDefault()}
                 onMouseEnter={() => triggerInspect(idx, card.inspectId)}
                 onFocus={() => triggerInspect(idx, card.inspectId)}
@@ -298,7 +310,6 @@ export function Standalone3DModelsSection({ t }: Standalone3DModelsSectionProps)
                 <Large3DModelStage
                   variant={card.id}
                   tilt={isActive ? cardTilt : { x: 0, y: 0 }}
-                  isTracking={isActive}
                 />
 
                 <div className="flex-1 flex flex-col justify-between p-5 sm:p-6 gap-4">

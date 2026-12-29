@@ -272,6 +272,7 @@ export function ExplodedViewSection({ t }: ExplodedViewSectionProps) {
   };
 
   const handlePointerMove = (e: PointerEvent<HTMLElement>) => {
+    if (e.pointerType !== 'mouse' || e.buttons !== 0) return;
     const el = containerRef.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
@@ -382,13 +383,12 @@ export function ExplodedViewSection({ t }: ExplodedViewSectionProps) {
                   const tf = transforms[idx];
                   const isFocused = hoveredIdx === idx;
                   const isDimmed = hoveredIdx !== null && !isFocused;
-                  const zBoost = isFocused ? 52 : 0;
-
                   return (
                     <div
                       key={layer.id}
                       data-testid={`exploded-layer-${idx}`}
                       tabIndex={0}
+                      onPointerDown={(e) => e.preventDefault()}
                       onMouseDown={(e) => e.preventDefault()}
                       onMouseEnter={() => triggerLayerHover(idx, layer.inspectId)}
                       onFocus={() => triggerLayerHover(idx, layer.inspectId)}
@@ -398,7 +398,7 @@ export function ExplodedViewSection({ t }: ExplodedViewSectionProps) {
                         boxShadow: isFocused
                           ? '0 34px 66px -18px rgba(0,0,0,0.38)'
                           : '0 18px 40px -20px rgba(0,0,0,0.2)',
-                        transform: `translate3d(${tf.translateX}px, ${tf.translateY}px, ${tf.translateZ + zBoost}px)`,
+                        transform: `translate3d(${tf.translateX}px, ${tf.translateY}px, ${tf.translateZ}px)`,
                         opacity: isDimmed ? 0.22 : tf.opacity,
                       }}
                     >
