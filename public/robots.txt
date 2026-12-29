@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 
 # Update this URL if you attach a custom domain
-Sitemap: https://holyvibecoding.github.io/NetWatch/sitemap.xml
+Sitemap: https://holyvibecoding.github.io/NetWatch-website/sitemap.xml

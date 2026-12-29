@@ -1,7 +1,7 @@
 import { V4Dictionary } from '../i18n/v4Translations';
 import { V4_RELEASE_TAG, V4_RELEASE_URL, V4_REPO_URL, V4Lang } from './luxuryMotion';
 
-export const SEO_BASE_FALLBACK = 'https://holyvibecoding.github.io/NetWatch';
+export const SEO_BASE_FALLBACK = 'https://holyvibecoding.github.io/NetWatch-website';
 
 const SUPPORTED_LANGS: V4Lang[] = ['uk', 'ru', 'en'];
 
