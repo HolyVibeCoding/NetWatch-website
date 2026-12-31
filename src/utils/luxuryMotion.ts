@@ -2,11 +2,11 @@ export type V4Lang = 'uk' | 'ru' | 'en';
 export type V4Variant = 'compact' | 'setup' | 'winre';
 export type HoverSide = 'left' | 'right';
 
-export const V4_RELEASE_TAG = 'v4.0.3';
+export const V4_RELEASE_TAG = 'v4.0.8';
 export const V4_REPO_URL = 'https://github.com/HolyVibeCoding/NetWatch';
-export const V4_RELEASE_URL = 'https://github.com/HolyVibeCoding/NetWatch/releases/tag/v4.0.3';
+export const V4_RELEASE_URL = 'https://github.com/HolyVibeCoding/NetWatch/releases/tag/v4.0.8';
 export const V4_SHA256SUMS_URL =
-  'https://github.com/HolyVibeCoding/NetWatch/releases/download/v4.0.3/SHA256SUMS.txt';
+  'https://github.com/HolyVibeCoding/NetWatch/releases/download/v4.0.8/SHA256SUMS.txt';
 
 export interface V4Artifact {
   variant: V4Variant;
@@ -22,32 +22,32 @@ export const V4_ARTIFACTS: Record<V4Variant, V4Artifact> = {
   compact: {
     variant: 'compact',
     fileName: 'NetWatch-v4-win-x64-Compact.exe',
-    sizeLabel: '1.4 MB',
-    sha256: 'd26ce8334c504b9a46f6c6374537a8681238e48f66a345db5a7002f15a6e8392',
+    sizeLabel: '3.2 MB',
+    sha256: 'b15ba13d5a152ab57b05b496e2d997604a6db41f7c1bea90c9ef96516ca29c1a',
     version: V4_RELEASE_TAG,
-    date: '2026-12-29',
+    date: '2026-12-31',
     downloadUrl:
-      'https://github.com/HolyVibeCoding/NetWatch/releases/download/v4.0.3/NetWatch-v4-win-x64-Compact.exe',
+      'https://github.com/HolyVibeCoding/NetWatch/releases/download/v4.0.8/NetWatch-v4-win-x64-Compact.exe',
   },
   setup: {
     variant: 'setup',
     fileName: 'NetWatch-v4-Setup-x64.exe',
-    sizeLabel: '48.7 MB',
-    sha256: 'f4bd634e8662c386368caa2a638fd4065372c0f0f16c3590429a53c6f1acf5e9',
+    sizeLabel: '48.8 MB',
+    sha256: '83f253b682a976b1a4b30e5b5b99fa51af58e7fd4fcc8d5f3392d1d0f5c4c47f',
     version: V4_RELEASE_TAG,
-    date: '2026-12-29',
+    date: '2026-12-31',
     downloadUrl:
-      'https://github.com/HolyVibeCoding/NetWatch/releases/download/v4.0.3/NetWatch-v4-Setup-x64.exe',
+      'https://github.com/HolyVibeCoding/NetWatch/releases/download/v4.0.8/NetWatch-v4-Setup-x64.exe',
   },
   winre: {
     variant: 'winre',
     fileName: 'NetWatch-v4-win-x64-WinRE.exe',
-    sizeLabel: '69.6 MB',
-    sha256: '3e1b4476a963f6df97e14f1de29102fb9c3199caa82d75c74dc59a916fdfa22c',
+    sizeLabel: '69.7 MB',
+    sha256: '9014e6581d70ff4290bec371c7e7365c91333d5c9e7cfc7bae72e471ffbbb757',
     version: V4_RELEASE_TAG,
-    date: '2026-12-29',
+    date: '2026-12-31',
     downloadUrl:
-      'https://github.com/HolyVibeCoding/NetWatch/releases/download/v4.0.3/NetWatch-v4-win-x64-WinRE.exe',
+      'https://github.com/HolyVibeCoding/NetWatch/releases/download/v4.0.8/NetWatch-v4-win-x64-WinRE.exe',
   },
 };
 

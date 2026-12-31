@@ -1,4 +1,4 @@
-import { InspectorId, V4Lang } from '../utils/luxuryMotion';
+import { InspectorId, V4_ARTIFACTS, V4_RELEASE_TAG, V4Lang } from '../utils/luxuryMotion';
 
 export interface InspectorEntry {
   id: InspectorId;
@@ -338,14 +338,14 @@ export const V4_TRANSLATIONS: Record<V4Lang, V4Dictionary> = {
     },
     download: {
       kicker: '05 / 05',
-      version: 'v4.0.3',
+      version: V4_RELEASE_TAG,
       cta: 'DOWNLOAD .EXE',
-      meta: 'WINDOWS 10 / 11 · x64 · v4.0.3',
+      meta: `WINDOWS 10 / 11 · x64 · ${V4_RELEASE_TAG}`,
       safeMode: 'SAFE MODE READY',
       githubRepo: 'GITHUB · NETWATCH',
     },
     modal: {
-      title: 'NETWATCH v4.0.3',
+      title: `NETWATCH ${V4_RELEASE_TAG}`,
       compact: 'COMPACT',
       setup: 'SETUP',
       winre: 'WINRE',
@@ -358,13 +358,13 @@ export const V4_TRANSLATIONS: Record<V4Lang, V4Dictionary> = {
       started: 'ЗАВАНТАЖЕННЯ РОЗПОЧАТО · SHA-256',
       avNote: 'АНТИВІРУСИ ТА SMARTSCREEN МОЖУТЬ ДАВАТИ ХИБНЕ СПРАЦЮВАННЯ — ЦЕ НОРМАЛЬНО ДЛЯ УТИЛІТ АУДИТУ СИСТЕМИ. ПЕРЕВІРЯЙТЕ SHA-256.',
       close: 'CLOSE',
-      releaseTag: 'GITHUB RELEASE · v4.0.3',
+      releaseTag: `GITHUB RELEASE · ${V4_RELEASE_TAG}`,
     },
     seo: {
       kicker: 'ДОКУМЕНТАЦІЯ · FAQ',
       title: 'МОДУЛІ, ВИМОГИ ТА БЕЗПЕКА',
       modulesTitle: 'ОПИС 8 МОДУЛІВ ЯДРА',
-      buildsTitle: 'ПОРІВНЯННЯ ЗБІРОК',
+      buildsTitle: 'ПОРІВНЯНЯ ЗБІРОК',
       buildsColumns: {
         build: 'ЗБІРКА',
         size: 'РОЗМІР',
@@ -375,21 +375,21 @@ export const V4_TRANSLATIONS: Record<V4Lang, V4Dictionary> = {
         {
           id: 'compact',
           name: 'Compact',
-          size: '1.4 MB',
+          size: V4_ARTIFACTS.compact.sizeLabel,
           mode: 'Портативний .exe',
           bestFor: 'Швидка разова перевірка ПК або запуск із флешки без встановлення.',
         },
         {
           id: 'setup',
           name: 'Setup',
-          size: '48.7 MB',
+          size: V4_ARTIFACTS.setup.sizeLabel,
           mode: 'Інсталятор Windows',
           bestFor: 'Регулярний моніторинг, історія зліпків та ярлики у системі.',
         },
         {
           id: 'winre',
           name: 'WinRE',
-          size: '69.6 MB',
+          size: V4_ARTIFACTS.winre.sizeLabel,
           mode: 'Self-contained / WinPE',
           bestFor: 'Аварійне відновлення, перевірка BCD та EFI без залежності від .NET.',
         },
@@ -431,11 +431,11 @@ export const V4_TRANSLATIONS: Record<V4Lang, V4Dictionary> = {
         },
         {
           question: 'Як перевірити справжність завантаженого .exe файлу?',
-          answer: 'Кожна збірка релізу v4.0.3 супроводжується точною контрольною сумою SHA-256. Звірте її у PowerShell командою Get-FileHash.',
+          answer: `Кожна збірка релізу ${V4_RELEASE_TAG} супроводжується точною контрольною сумою SHA-256. Звірте її у PowerShell командою Get-FileHash.`,
         },
         {
           question: 'Чим відрізняються збірки Compact, Setup та WinRE?',
-          answer: 'Compact (1.4 MB) — портативний запуск без встановлення, Setup (48.7 MB) — повноцінний інсталятор Windows, WinRE (69.6 MB) — автономний образ для відновлення та перевірки EFI.',
+          answer: `Compact (${V4_ARTIFACTS.compact.sizeLabel}) — портативний запуск без встановлення, Setup (${V4_ARTIFACTS.setup.sizeLabel}) — повноцінний інсталятор Windows, WinRE (${V4_ARTIFACTS.winre.sizeLabel}) — автономний образ для відновлення та перевірки EFI.`,
         },
         {
           question: 'Чи безпечна перевірка розділу EFI та WinRE?',
@@ -646,14 +646,14 @@ export const V4_TRANSLATIONS: Record<V4Lang, V4Dictionary> = {
     },
     download: {
       kicker: '05 / 05',
-      version: 'v4.0.3',
+      version: V4_RELEASE_TAG,
       cta: 'DOWNLOAD .EXE',
-      meta: 'WINDOWS 10 / 11 · x64 · v4.0.3',
+      meta: `WINDOWS 10 / 11 · x64 · ${V4_RELEASE_TAG}`,
       safeMode: 'SAFE MODE READY',
       githubRepo: 'GITHUB · NETWATCH',
     },
     modal: {
-      title: 'NETWATCH v4.0.3',
+      title: `NETWATCH ${V4_RELEASE_TAG}`,
       compact: 'COMPACT',
       setup: 'SETUP',
       winre: 'WINRE',
@@ -666,7 +666,7 @@ export const V4_TRANSLATIONS: Record<V4Lang, V4Dictionary> = {
       started: 'ЗАГРУЗКА НАЧАТА · SHA-256',
       avNote: 'АНТИВИРУСЫ И SMARTSCREEN МОГУТ ДАВАТЬ ЛОЖНОЕ СРАБАТЫВАНИЕ — ЭТО НОРМАЛЬНО ДЛЯ УТИЛИТ АУДИТА СИСТЕМЫ. СВЕРЯЙТЕ SHA-256.',
       close: 'CLOSE',
-      releaseTag: 'GITHUB RELEASE · v4.0.3',
+      releaseTag: `GITHUB RELEASE · ${V4_RELEASE_TAG}`,
     },
     seo: {
       kicker: 'ДОКУМЕНТАЦИЯ · FAQ',
@@ -683,21 +683,21 @@ export const V4_TRANSLATIONS: Record<V4Lang, V4Dictionary> = {
         {
           id: 'compact',
           name: 'Compact',
-          size: '1.4 MB',
+          size: V4_ARTIFACTS.compact.sizeLabel,
           mode: 'Портативный .exe',
           bestFor: 'Быстрая разовая проверка ПК или запуск с флешки без установки.',
         },
         {
           id: 'setup',
           name: 'Setup',
-          size: '48.7 MB',
+          size: V4_ARTIFACTS.setup.sizeLabel,
           mode: 'Установщик Windows',
           bestFor: 'Регулярный мониторинг, история слепков и ярлыки в системе.',
         },
         {
           id: 'winre',
           name: 'WinRE',
-          size: '69.6 MB',
+          size: V4_ARTIFACTS.winre.sizeLabel,
           mode: 'Self-contained / WinPE',
           bestFor: 'Аварийное восстановление, проверка BCD и EFI без зависимости от .NET.',
         },
@@ -739,11 +739,11 @@ export const V4_TRANSLATIONS: Record<V4Lang, V4Dictionary> = {
         },
         {
           question: 'Как проверить подлинность скачанного .exe файла?',
-          answer: 'Каждая сборка релиза v4.0.3 имеет точную контрольную сумму SHA-256. Сверьте её в PowerShell командой Get-FileHash.',
+          answer: `Каждая сборка релиза ${V4_RELEASE_TAG} имеет точную контрольную сумму SHA-256. Сверьте её в PowerShell командой Get-FileHash.`,
         },
         {
           question: 'Чем отличаются сборки Compact, Setup и WinRE?',
-          answer: 'Compact (1.4 MB) — портативный запуск без установки, Setup (48.7 MB) — полноценный установщик Windows, WinRE (69.6 MB) — автономный образ для восстановления и проверки EFI.',
+          answer: `Compact (${V4_ARTIFACTS.compact.sizeLabel}) — портативный запуск без установки, Setup (${V4_ARTIFACTS.setup.sizeLabel}) — полноценный установщик Windows, WinRE (${V4_ARTIFACTS.winre.sizeLabel}) — автономный образ для восстановления и проверки EFI.`,
         },
         {
           question: 'Безопасна ли проверка раздела EFI и WinRE?',
@@ -954,14 +954,14 @@ export const V4_TRANSLATIONS: Record<V4Lang, V4Dictionary> = {
     },
     download: {
       kicker: '05 / 05',
-      version: 'v4.0.3',
+      version: V4_RELEASE_TAG,
       cta: 'DOWNLOAD .EXE',
-      meta: 'WINDOWS 10 / 11 · x64 · v4.0.3',
+      meta: `WINDOWS 10 / 11 · x64 · ${V4_RELEASE_TAG}`,
       safeMode: 'SAFE MODE READY',
       githubRepo: 'GITHUB · NETWATCH',
     },
     modal: {
-      title: 'NETWATCH v4.0.3',
+      title: `NETWATCH ${V4_RELEASE_TAG}`,
       compact: 'COMPACT',
       setup: 'SETUP',
       winre: 'WINRE',
@@ -974,7 +974,7 @@ export const V4_TRANSLATIONS: Record<V4Lang, V4Dictionary> = {
       started: 'DOWNLOAD STARTED · SHA-256',
       avNote: 'ANTIVIRUS & SMARTSCREEN MAY FLAG FALSE POSITIVES — NORMAL FOR LOW-LEVEL SYSTEM AUDIT TOOLS. VERIFY SHA-256.',
       close: 'CLOSE',
-      releaseTag: 'GITHUB RELEASE · v4.0.3',
+      releaseTag: `GITHUB RELEASE · ${V4_RELEASE_TAG}`,
     },
     seo: {
       kicker: 'DOCS · FAQ',
@@ -991,21 +991,21 @@ export const V4_TRANSLATIONS: Record<V4Lang, V4Dictionary> = {
         {
           id: 'compact',
           name: 'Compact',
-          size: '1.4 MB',
+          size: V4_ARTIFACTS.compact.sizeLabel,
           mode: 'Portable .exe',
           bestFor: 'Quick one-off checks or running directly from USB without installing.',
         },
         {
           id: 'setup',
           name: 'Setup',
-          size: '48.7 MB',
+          size: V4_ARTIFACTS.setup.sizeLabel,
           mode: 'Windows installer',
           bestFor: 'Regular auditing, snapshot history, and desktop/menu shortcuts.',
         },
         {
           id: 'winre',
           name: 'WinRE',
-          size: '69.6 MB',
+          size: V4_ARTIFACTS.winre.sizeLabel,
           mode: 'Self-contained / WinPE',
           bestFor: 'Emergency recovery, BCD and EFI checks with no external .NET runtime.',
         },
@@ -1047,11 +1047,11 @@ export const V4_TRANSLATIONS: Record<V4Lang, V4Dictionary> = {
         },
         {
           question: 'How do I verify the downloaded .exe checksum?',
-          answer: 'Every v4.0.3 build includes an exact SHA-256 hash. Compare it in PowerShell using Get-FileHash.',
+          answer: `Every ${V4_RELEASE_TAG} build includes an exact SHA-256 hash. Compare it in PowerShell using Get-FileHash.`,
         },
         {
           question: 'What is the difference between Compact, Setup, and WinRE?',
-          answer: 'Compact (1.4 MB) runs portably without installation, Setup (48.7 MB) is the standard Windows installer, and WinRE (69.6 MB) is built for offline recovery and EFI checks.',
+          answer: `Compact (${V4_ARTIFACTS.compact.sizeLabel}) runs portably without installation, Setup (${V4_ARTIFACTS.setup.sizeLabel}) is the standard Windows installer, and WinRE (${V4_ARTIFACTS.winre.sizeLabel}) is built for offline recovery and EFI checks.`,
         },
         {
           question: 'Is WinRE and EFI partition scanning safe?',

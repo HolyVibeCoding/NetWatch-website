@@ -99,9 +99,9 @@ test('download progress reaches 100 and artifacts carry valid SHA-256 and GitHub
   for (const variant of ['compact', 'setup', 'winre'] as const) {
     const art = V4_ARTIFACTS[variant];
     assert.match(art.sha256, /^[a-f0-9]{64}$/);
-    assert.match(
+    assert.equal(
       art.downloadUrl,
-      /^https:\/\/github\.com\/HolyVibeCoding\/NetWatch\/releases\/download\/v4\.0\.3\/NetWatch-v4.*\.exe$/
+      `https://github.com/HolyVibeCoding/NetWatch/releases/download/${art.version}/${art.fileName}`
     );
     const manifest = buildV4Manifest(art);
     assert.ok(manifest.includes(art.fileName));

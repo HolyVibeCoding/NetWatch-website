@@ -41,11 +41,20 @@ function parseSha256Sums(text) {
   for (const rawLine of text.split(/\r?\n/)) {
     const line = rawLine.trim();
     if (!line || line.startsWith('#')) continue;
-    // Matches: "<64-hex>  filename" or "<64-hex> *filename"
-    const match = /^([a-fA-F0-9]{64})\s+\*?(.+)$/.exec(line);
-    if (!match) continue;
-    const hash = match[1].toLowerCase();
-    const fileName = path.basename(match[2].trim());
+    // Format 1: "<64-hex>  filename" or "<64-hex> *filename"
+    // Format 2: "SHA256 (filename) = <64-hex>"
+    const gnuMatch = /^([a-fA-F0-9]{64})\s+\*?(.+)$/.exec(line);
+    const bsdMatch = /^SHA256\s*\(([^)]+)\)\s*=\s*([a-fA-F0-9]{64})$/i.exec(line);
+
+    const hash = gnuMatch
+      ? gnuMatch[1].toLowerCase()
+      : bsdMatch
+        ? bsdMatch[2].toLowerCase()
+        : null;
+    const rawName = gnuMatch ? gnuMatch[2] : bsdMatch ? bsdMatch[1] : null;
+    if (!hash || !rawName) continue;
+
+    const fileName = path.basename(rawName.trim());
     if (SAFE_FILENAME_RE.test(fileName) && SHA256_RE.test(hash)) {
       map.set(fileName, hash);
     }
@@ -130,7 +139,7 @@ function updateLuxuryMotionSource(source, tag, releaseDate, artifacts) {
       updated = updated.replace(/sha256:\s*'[^']+'/, `sha256: '${item.sha256}'`);
       updated = updated.replace(/date:\s*'[^']+'/, `date: '${releaseDate}'`);
       updated = updated.replace(
-        /downloadUrl:\s*'[^']+'/,
+        /downloadUrl:\s*(?:\n\s*)?'[^']+'/,
         `downloadUrl:\n      '${item.downloadUrl}'`
       );
       return updated;
@@ -140,7 +149,7 @@ function updateLuxuryMotionSource(source, tag, releaseDate, artifacts) {
   return next;
 }
 
-function updateIndexHtmlSource(source, tag) {
+function updateIndexHtmlSource(source, tag, artifacts) {
   const versionNumber = tag.replace(/^v/, '');
   const releaseUrl = `https://github.com/${REPO_OWNER}/${REPO_NAME}/releases/tag/${tag}`;
 
@@ -160,6 +169,18 @@ function updateIndexHtmlSource(source, tag) {
   next = next.replace(
     /NetWatch v\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)? на GitHub/g,
     `NetWatch ${tag} на GitHub`
+  );
+  next = next.replace(
+    /Compact \(\d+(?:\.\d+)? MB\)/g,
+    `Compact (${artifacts.compact.sizeLabel})`
+  );
+  next = next.replace(
+    /Setup \(\d+(?:\.\d+)? MB\)/g,
+    `Setup (${artifacts.setup.sizeLabel})`
+  );
+  next = next.replace(
+    /WinRE \(\d+(?:\.\d+)? MB\)/g,
+    `WinRE (${artifacts.winre.sizeLabel})`
   );
   return next;
 }
@@ -214,7 +235,7 @@ async function main() {
   const indexBefore = fs.readFileSync(indexPath, 'utf8');
 
   const motionAfter = updateLuxuryMotionSource(motionBefore, tag, publishedAtRaw, artifacts);
-  const indexAfter = updateIndexHtmlSource(indexBefore, tag);
+  const indexAfter = updateIndexHtmlSource(indexBefore, tag, artifacts);
 
   const motionChanged = motionBefore !== motionAfter;
   const indexChanged = indexBefore !== indexAfter;
