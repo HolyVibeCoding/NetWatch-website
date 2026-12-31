@@ -37,16 +37,72 @@ const TIMELINE_EVENTS = [
   { time: 'T-00.00s', kind: 'NET', detail: 'SYN 203.0.113.4:8443 → BLOCKED', span: 'w-1/4', offset: 'ml-[68%]' },
 ];
 
+type SocketFilter = 'ALL' | 'SIGNED' | 'UNSIGNED' | 'BLOCKED';
+
 function CarouselSlideScreen({
   slideIndex,
+  t,
   onHover,
+  socketFilter,
+  onChangeFilter,
+  scanCount,
+  isScanning,
+  onRunScan,
 }: {
   slideIndex: number;
+  t: V4Dictionary;
   onHover: (id: InspectorId) => void;
+  socketFilter: SocketFilter;
+  onChangeFilter: (f: SocketFilter) => void;
+  scanCount: number | null;
+  isScanning: boolean;
+  onRunScan: () => void;
 }) {
   if (slideIndex === 0) {
+    const filteredRows = SOCKET_ROWS.filter((row) => {
+      if (socketFilter === 'ALL') return true;
+      if (socketFilter === 'BLOCKED') return row.rate === 'BLOCKED';
+      return row.sig === socketFilter;
+    });
+
+    const filters: Array<{ id: SocketFilter; label: string }> = [
+      { id: 'ALL', label: t.showcase.filterAll },
+      { id: 'SIGNED', label: t.showcase.filterSigned },
+      { id: 'UNSIGNED', label: t.showcase.filterUnsigned },
+      { id: 'BLOCKED', label: t.showcase.filterBlocked },
+    ];
+
     return (
       <div className="border border-[#262626] bg-[#000000] font-mono text-xs overflow-hidden">
+        <div
+          className="flex flex-wrap items-center justify-between gap-2 border-b border-[#1A1A1A] bg-[#050505] px-4 py-2.5"
+          onPointerDown={(e) => e.stopPropagation()}
+        >
+          <div role="group" aria-label="Socket filter" className="flex flex-wrap items-center gap-1.5">
+            {filters.map((f) => {
+              const active = socketFilter === f.id;
+              return (
+                <button
+                  key={f.id}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => onChangeFilter(f.id)}
+                  className={`min-h-[34px] px-2.5 py-1 text-[10px] tracking-[0.14em] border transition-colors cursor-pointer ${
+                    active
+                      ? 'border-[#FFFFFF] bg-[#FFFFFF] text-[#000000] font-bold'
+                      : 'border-[#262626] bg-[#000000] text-[#A3A3A3] hover:border-[#FFFFFF] hover:text-[#FFFFFF]'
+                  }`}
+                >
+                  {f.label}
+                </button>
+              );
+            })}
+          </div>
+          <span className="text-[10px] tracking-[0.14em] text-[#A3A3A3] tabular-nums">
+            {filteredRows.length} / {SOCKET_ROWS.length}
+          </span>
+        </div>
+
         <div className="grid grid-cols-12 border-b border-[#1A1A1A] bg-[#050505] px-4 py-2.5 text-[10px] tracking-[0.14em] text-[#A3A3A3]">
           <span className="col-span-2 hidden sm:inline">PID</span>
           <span className="col-span-4 sm:col-span-3">PROCESS</span>
@@ -54,7 +110,7 @@ function CarouselSlideScreen({
           <span className="col-span-3 sm:col-span-3 text-right">STATE</span>
         </div>
         <div className="divide-y divide-[#1A1A1A]">
-          {SOCKET_ROWS.map((row) => (
+          {filteredRows.map((row) => (
             <div
               key={row.pid}
               onMouseEnter={() => onHover('tcp-udp')}
@@ -96,33 +152,77 @@ function CarouselSlideScreen({
   }
 
   if (slideIndex === 1) {
+    const activeCount = scanCount === null ? SCANNER_VECTORS.length : scanCount;
+    const isComplete = scanCount === SCANNER_VECTORS.length;
+    const barScale = activeCount / SCANNER_VECTORS.length;
+
     return (
       <div
         onMouseEnter={() => onHover('scanner-21')}
         className="border border-[#262626] bg-[#000000] p-3.5 sm:p-6 font-mono text-xs space-y-5"
       >
+        <div
+          className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1A1A1A] pb-3.5"
+          onPointerDown={(e) => e.stopPropagation()}
+        >
+          <span className="text-[10px] tracking-[0.16em] text-[#A3A3A3] tabular-nums">
+            {isScanning
+              ? t.showcase.scanRunning
+              : isComplete
+                ? t.showcase.scanDone
+                : `21 VECTORS · OFFLINE ENGINE`}
+          </span>
+          <button
+            type="button"
+            disabled={isScanning}
+            onClick={onRunScan}
+            className={`min-h-[38px] border px-3.5 py-1.5 text-[10px] font-semibold tracking-[0.14em] transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-wait ${
+              isScanning
+                ? 'border-[#FFFFFF] bg-[#000000] text-[#FFFFFF]'
+                : 'border-[#FFFFFF] bg-[#FFFFFF] text-[#000000] hover:bg-[#E5E5E5]'
+            }`}
+          >
+            {isScanning ? t.showcase.scanRunning : isComplete ? t.showcase.scanRerun : t.showcase.scanRun}
+          </button>
+        </div>
+
         <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2">
-          {SCANNER_VECTORS.map((label, idx) => (
-            <div
-              key={label}
-              className={`min-h-[44px] p-2.5 text-left border transition-colors ${
-                idx === 14
-                  ? 'border-[#FFFFFF] bg-[#000000] text-[#FFFFFF]'
-                  : 'border-[#FFFFFF] bg-[#FFFFFF] text-[#000000]'
-              }`}
-            >
-              <div className="text-[9px] opacity-60 tabular-nums">{String(idx + 1).padStart(2, '0')}</div>
-              <div className="mt-0.5 text-[10px] font-bold truncate">{label}</div>
-            </div>
-          ))}
+          {SCANNER_VECTORS.map((label, idx) => {
+            const checked = scanCount === null ? idx !== 14 : idx < scanCount;
+            const current = isScanning && scanCount === idx;
+            return (
+              <div
+                key={label}
+                className={`min-h-[44px] p-2.5 text-left border transition-colors duration-100 ${
+                  current
+                    ? 'border-[#FFFFFF] bg-[#262626] text-[#FFFFFF]'
+                    : checked
+                      ? 'border-[#FFFFFF] bg-[#FFFFFF] text-[#000000]'
+                      : 'border-[#262626] bg-[#000000] text-[#A3A3A3]'
+                }`}
+              >
+                <div className="text-[9px] opacity-65 tabular-nums">{String(idx + 1).padStart(2, '0')}</div>
+                <div className="mt-0.5 text-[10px] font-bold truncate">{label}</div>
+              </div>
+            );
+          })}
         </div>
         <div className="space-y-2">
           <div className="h-2 w-full bg-[#1A1A1A] overflow-hidden">
-            <div className="nw-progress-loop h-full w-full bg-[#FFFFFF]" />
+            {scanCount === null ? (
+              <div className="nw-progress-loop h-full w-full bg-[#FFFFFF]" />
+            ) : (
+              <div
+                className="h-full w-full origin-left bg-[#FFFFFF] transition-transform duration-100"
+                style={{ transform: `scaleX(${barScale.toFixed(3)})` }}
+              />
+            )}
           </div>
           <div className="flex items-center justify-between text-[11px] text-[#A3A3A3] tabular-nums">
-            <span>21 VECTORS · OFFLINE ENGINE</span>
-            <span className="text-[#FFFFFF]">340 MS · CLEAN</span>
+            <span>{String(activeCount).padStart(2, '0')} / {SCANNER_VECTORS.length}</span>
+            <span className="text-[#FFFFFF]">
+              {isScanning ? t.showcase.scanRunning : '340 MS · CLEAN'}
+            </span>
           </div>
         </div>
       </div>
@@ -315,6 +415,10 @@ export function MacroShowcaseSection({
   const [activeIdx, setActiveIdx] = useState(0);
   const [slideDir, setSlideDir] = useState<1 | -1>(1);
   const [slideTick, setSlideTick] = useState(0);
+  const [socketFilter, setSocketFilter] = useState<SocketFilter>('ALL');
+  const [scanCount, setScanCount] = useState<number | null>(null);
+  const [isScanning, setIsScanning] = useState(false);
+  const scanTimerRef = useRef<number | null>(null);
   const [hoveredId, setHoveredId] = useState<InspectorId | null>(null);
   const [hoverSide, setHoverSide] = useState<HoverSide>('right');
   const [stageStyle, setStageStyle] = useState({
@@ -323,6 +427,30 @@ export function MacroShowcaseSection({
     textParallaxY: 0,
     opacity: 1,
   });
+
+  const stopScan = useCallback(() => {
+    if (scanTimerRef.current !== null) {
+      window.clearInterval(scanTimerRef.current);
+      scanTimerRef.current = null;
+    }
+    setIsScanning(false);
+  }, []);
+
+  const runScanDemo = useCallback(() => {
+    stopScan();
+    setScanCount(0);
+    setIsScanning(true);
+    let step = 0;
+    scanTimerRef.current = window.setInterval(() => {
+      step += 1;
+      setScanCount(step);
+      if (step >= SCANNER_VECTORS.length) {
+        stopScan();
+      }
+    }, 55);
+  }, [stopScan]);
+
+  useEffect(() => () => stopScan(), [stopScan]);
 
   const slides = t.showcase.slides;
   const total = slides.length;
@@ -337,22 +465,24 @@ export function MacroShowcaseSection({
 
   const stepSlide = useCallback(
     (delta: number) => {
+      stopScan();
       setSlideDir(delta >= 0 ? 1 : -1);
       setSlideTick((n) => n + 1);
       setHoveredId(null);
       setActiveIdx((prev) => wrapCarouselIndex(prev, delta, total));
     },
-    [total]
+    [stopScan, total]
   );
 
   const jumpToSlide = useCallback(
     (targetIdx: number) => {
+      stopScan();
       setSlideDir(targetIdx >= activeIdx ? 1 : -1);
       setSlideTick((n) => n + 1);
       setHoveredId(null);
       setActiveIdx(targetIdx);
     },
-    [activeIdx]
+    [activeIdx, stopScan]
   );
 
   useEffect(() => {
@@ -506,7 +636,16 @@ export function MacroShowcaseSection({
               </div>
             </div>
 
-            <CarouselSlideScreen slideIndex={activeIdx} onHover={triggerHover} />
+            <CarouselSlideScreen
+              slideIndex={activeIdx}
+              t={t}
+              onHover={triggerHover}
+              socketFilter={socketFilter}
+              onChangeFilter={setSocketFilter}
+              scanCount={scanCount}
+              isScanning={isScanning}
+              onRunScan={runScanDemo}
+            />
           </div>
 
           <HoverInfoCard t={t} activeId={hoveredId} side={hoverSide} surface="dark" />

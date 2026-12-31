@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { V4Dictionary } from '../../i18n/v4Translations';
 import { V4Lang } from '../../utils/luxuryMotion';
 
@@ -10,6 +11,34 @@ interface LuxuryNavProps {
 const LANGS: V4Lang[] = ['uk', 'ru', 'en'];
 
 export function LuxuryNav({ t, lang, onChangeLang }: LuxuryNavProps) {
+  const [scrollProgress, setScrollProgress] = useState(0);
+
+  useEffect(() => {
+    let rafId = 0;
+
+    const update = () => {
+      rafId = 0;
+      const doc = document.documentElement;
+      const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+      const next = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+      setScrollProgress(next);
+    };
+
+    const onScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(update);
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    update();
+
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
+
   return (
     <header className="fixed inset-x-0 top-0 z-40 h-16 mix-blend-difference text-[#FFFFFF] pointer-events-none">
       <div className="mx-auto flex h-full max-w-[1360px] items-center justify-between gap-4 sm:gap-6 px-4 sm:px-8 pointer-events-auto">
@@ -75,6 +104,14 @@ export function LuxuryNav({ t, lang, onChangeLang }: LuxuryNavProps) {
           })}
         </div>
       </div>
+
+      {/* 1px compositor-only scroll progress indicator */}
+      <div
+        aria-hidden="true"
+        data-testid="scroll-progress-bar"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-px origin-left bg-[#FFFFFF] will-change-transform"
+        style={{ transform: `scaleX(${scrollProgress.toFixed(4)})` }}
+      />
     </header>
   );
 }

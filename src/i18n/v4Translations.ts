@@ -53,6 +53,14 @@ export interface V4Dictionary {
     nextLabel: string;
     inspectBtn: string;
     swipeHint: string;
+    filterAll: string;
+    filterSigned: string;
+    filterUnsigned: string;
+    filterBlocked: string;
+    scanRun: string;
+    scanRunning: string;
+    scanDone: string;
+    scanRerun: string;
     slides: CarouselSlideMeta[];
   };
   models3d: {
@@ -91,6 +99,9 @@ export interface V4Dictionary {
     winre: string;
     copy: string;
     copied: string;
+    verifyCmdLabel: string;
+    copyCmd: string;
+    copiedCmd: string;
     downloadCta: string;
     started: string;
     avNote: string;
@@ -101,6 +112,26 @@ export interface V4Dictionary {
     kicker: string;
     title: string;
     modulesTitle: string;
+    buildsTitle: string;
+    buildsColumns: {
+      build: string;
+      size: string;
+      mode: string;
+      bestFor: string;
+    };
+    buildsRows: Array<{
+      id: 'compact' | 'setup' | 'winre';
+      name: string;
+      size: string;
+      mode: string;
+      bestFor: string;
+    }>;
+    guideTitle: string;
+    guideSteps: Array<{
+      step: string;
+      title: string;
+      desc: string;
+    }>;
     requirementsTitle: string;
     requirements: string[];
     faqTitle: string;
@@ -150,6 +181,14 @@ export const V4_TRANSLATIONS: Record<V4Lang, V4Dictionary> = {
       nextLabel: 'ДАЛІ',
       inspectBtn: 'НАВЕДІТЬ · ОПИС',
       swipeHint: 'СВАЙП · ← / →',
+      filterAll: 'ALL',
+      filterSigned: 'SIGNED',
+      filterUnsigned: 'UNSIGNED',
+      filterBlocked: 'BLOCKED',
+      scanRun: 'ЗАПУСТИТИ 21/21',
+      scanRunning: 'СКАНУВАННЯ...',
+      scanDone: 'ЧИСТО · 21/21',
+      scanRerun: 'ПОВТОРИТИ',
       slides: [
         { index: '01', inspectId: 'tcp-udp', title: 'TCP / UDP Матриця', metric: '482 KB/s', meta: 'LIVE SOCKETS · PID' },
         { index: '02', inspectId: 'scanner-21', title: 'Сканер 21/21', metric: '21 / 21', meta: 'AUTORUN · WMI · IFEO' },
@@ -312,6 +351,9 @@ export const V4_TRANSLATIONS: Record<V4Lang, V4Dictionary> = {
       winre: 'WINRE',
       copy: 'COPY',
       copied: 'COPIED',
+      verifyCmdLabel: 'ПЕРЕВІРКА У POWERSHELL',
+      copyCmd: 'COPY CMD',
+      copiedCmd: 'COPIED',
       downloadCta: 'DOWNLOAD .EXE',
       started: 'ЗАВАНТАЖЕННЯ РОЗПОЧАТО · SHA-256',
       avNote: 'АНТИВІРУСИ ТА SMARTSCREEN МОЖУТЬ ДАВАТИ ХИБНЕ СПРАЦЮВАННЯ — ЦЕ НОРМАЛЬНО ДЛЯ УТИЛІТ АУДИТУ СИСТЕМИ. ПЕРЕВІРЯЙТЕ SHA-256.',
@@ -322,6 +364,59 @@ export const V4_TRANSLATIONS: Record<V4Lang, V4Dictionary> = {
       kicker: 'ДОКУМЕНТАЦІЯ · FAQ',
       title: 'МОДУЛІ, ВИМОГИ ТА БЕЗПЕКА',
       modulesTitle: 'ОПИС 8 МОДУЛІВ ЯДРА',
+      buildsTitle: 'ПОРІВНЯННЯ ЗБІРОК',
+      buildsColumns: {
+        build: 'ЗБІРКА',
+        size: 'РОЗМІР',
+        mode: 'ФОРМАТ',
+        bestFor: 'КОЛИ ОБРАТИ',
+      },
+      buildsRows: [
+        {
+          id: 'compact',
+          name: 'Compact',
+          size: '1.4 MB',
+          mode: 'Портативний .exe',
+          bestFor: 'Швидка разова перевірка ПК або запуск із флешки без встановлення.',
+        },
+        {
+          id: 'setup',
+          name: 'Setup',
+          size: '48.7 MB',
+          mode: 'Інсталятор Windows',
+          bestFor: 'Регулярний моніторинг, історія зліпків та ярлики у системі.',
+        },
+        {
+          id: 'winre',
+          name: 'WinRE',
+          size: '69.6 MB',
+          mode: 'Self-contained / WinPE',
+          bestFor: 'Аварійне відновлення, перевірка BCD та EFI без залежності від .NET.',
+        },
+      ],
+      guideTitle: 'ЩО РОБИТИ ПРИ ПІДОЗРІ НА ЗАГРОЗУ',
+      guideSteps: [
+        {
+          step: '01',
+          title: 'Зробіть базовий знімок',
+          desc: 'Зафіксуйте стан реєстру, служб і правил брандмауера у Snapshots Diff перед змінами.',
+        },
+        {
+          step: '02',
+          title: 'Проженіть сканер 21/21',
+          desc: 'Перевірте ключі автозапуску, планувальник, WMI-підписки, IFEO та непідписані драйвери.',
+        },
+        {
+          step: '03',
+          title: 'Огляньте сокети, hosts і ADS',
+          desc: 'Відфільтруйте непідписані вихідні з’єднання TCP/UDP, перевірте etc/hosts та потоки $DATA.',
+        },
+        {
+          step: '04',
+          title: 'Очистіть у Safe Mode / WinRE',
+          desc: 'Якщо процес блокує видалення — перезавантажтесь у Safe Mode або звірте EFI через WinRE.',
+        },
+      ],
       requirementsTitle: 'СИСТЕМНІ ВИМОГИ',
       requirements: [
         'Windows 10 / Windows 11 (x64)',
@@ -394,6 +489,14 @@ export const V4_TRANSLATIONS: Record<V4Lang, V4Dictionary> = {
       nextLabel: 'ДАЛЕЕ',
       inspectBtn: 'НАВЕДИТЕ · ОПИСАНИЕ',
       swipeHint: 'СВАЙП · ← / →',
+      filterAll: 'ALL',
+      filterSigned: 'SIGNED',
+      filterUnsigned: 'UNSIGNED',
+      filterBlocked: 'BLOCKED',
+      scanRun: 'ЗАПУСТИТЬ 21/21',
+      scanRunning: 'СКАНИРОВАНИЕ...',
+      scanDone: 'ЧИСТО · 21/21',
+      scanRerun: 'ПОВТОРИТЬ',
       slides: [
         { index: '01', inspectId: 'tcp-udp', title: 'TCP / UDP Матрица', metric: '482 KB/s', meta: 'LIVE SOCKETS · PID' },
         { index: '02', inspectId: 'scanner-21', title: 'Сканер 21/21', metric: '21 / 21', meta: 'AUTORUN · WMI · IFEO' },
@@ -556,6 +659,9 @@ export const V4_TRANSLATIONS: Record<V4Lang, V4Dictionary> = {
       winre: 'WINRE',
       copy: 'COPY',
       copied: 'COPIED',
+      verifyCmdLabel: 'ПРОВЕРКА В POWERSHELL',
+      copyCmd: 'COPY CMD',
+      copiedCmd: 'COPIED',
       downloadCta: 'DOWNLOAD .EXE',
       started: 'ЗАГРУЗКА НАЧАТА · SHA-256',
       avNote: 'АНТИВИРУСЫ И SMARTSCREEN МОГУТ ДАВАТЬ ЛОЖНОЕ СРАБАТЫВАНИЕ — ЭТО НОРМАЛЬНО ДЛЯ УТИЛИТ АУДИТА СИСТЕМЫ. СВЕРЯЙТЕ SHA-256.',
@@ -566,6 +672,59 @@ export const V4_TRANSLATIONS: Record<V4Lang, V4Dictionary> = {
       kicker: 'ДОКУМЕНТАЦИЯ · FAQ',
       title: 'МОДУЛИ, ТРЕБОВАНИЯ И БЕЗОПАСНОСТЬ',
       modulesTitle: 'ОПИСАНИЕ 8 МОДУЛЕЙ ЯДРА',
+      buildsTitle: 'СРАВНЕНИЕ СБОРОК',
+      buildsColumns: {
+        build: 'СБОРКА',
+        size: 'РАЗМЕР',
+        mode: 'ФОРМАТ',
+        bestFor: 'КОГДА ВЫБРАТЬ',
+      },
+      buildsRows: [
+        {
+          id: 'compact',
+          name: 'Compact',
+          size: '1.4 MB',
+          mode: 'Портативный .exe',
+          bestFor: 'Быстрая разовая проверка ПК или запуск с флешки без установки.',
+        },
+        {
+          id: 'setup',
+          name: 'Setup',
+          size: '48.7 MB',
+          mode: 'Установщик Windows',
+          bestFor: 'Регулярный мониторинг, история слепков и ярлыки в системе.',
+        },
+        {
+          id: 'winre',
+          name: 'WinRE',
+          size: '69.6 MB',
+          mode: 'Self-contained / WinPE',
+          bestFor: 'Аварийное восстановление, проверка BCD и EFI без зависимости от .NET.',
+        },
+      ],
+      guideTitle: 'ЧТО ДЕЛАТЬ ПРИ ПОДОЗРЕНИИ НА УГРОЗУ',
+      guideSteps: [
+        {
+          step: '01',
+          title: 'Сделайте базовый снимок',
+          desc: 'Зафиксируйте состояние реестра, служб и правил брандмауэра в Snapshots Diff до правок.',
+        },
+        {
+          step: '02',
+          title: 'Запустите сканер 21/21',
+          desc: 'Проверьте автозагрузку, планировщик, WMI-подписки, IFEO и неподписанные драйверы.',
+        },
+        {
+          step: '03',
+          title: 'Проверьте сокеты, hosts и ADS',
+          desc: 'Отфильтруйте неподписанные исходящие TCP/UDP, проверьте etc/hosts и потоки $DATA.',
+        },
+        {
+          step: '04',
+          title: 'Очистка в Safe Mode / WinRE',
+          desc: 'Если процесс блокирует удаление — перейдите в Safe Mode или сверьте EFI через WinRE.',
+        },
+      ],
       requirementsTitle: 'СИСТЕМНЫЕ ТРЕБОВАНИЯ',
       requirements: [
         'Windows 10 / Windows 11 (x64)',
@@ -638,6 +797,14 @@ export const V4_TRANSLATIONS: Record<V4Lang, V4Dictionary> = {
       nextLabel: 'NEXT',
       inspectBtn: 'HOVER · INFO',
       swipeHint: 'SWIPE · ← / →',
+      filterAll: 'ALL',
+      filterSigned: 'SIGNED',
+      filterUnsigned: 'UNSIGNED',
+      filterBlocked: 'BLOCKED',
+      scanRun: 'RUN 21/21',
+      scanRunning: 'SCANNING...',
+      scanDone: 'CLEAN · 21/21',
+      scanRerun: 'RE-RUN',
       slides: [
         { index: '01', inspectId: 'tcp-udp', title: 'TCP / UDP Matrix', metric: '482 KB/s', meta: 'LIVE SOCKETS · PID' },
         { index: '02', inspectId: 'scanner-21', title: 'Scanner 21/21', metric: '21 / 21', meta: 'AUTORUN · WMI · IFEO' },
@@ -800,6 +967,9 @@ export const V4_TRANSLATIONS: Record<V4Lang, V4Dictionary> = {
       winre: 'WINRE',
       copy: 'COPY',
       copied: 'COPIED',
+      verifyCmdLabel: 'POWERSHELL VERIFY',
+      copyCmd: 'COPY CMD',
+      copiedCmd: 'COPIED',
       downloadCta: 'DOWNLOAD .EXE',
       started: 'DOWNLOAD STARTED · SHA-256',
       avNote: 'ANTIVIRUS & SMARTSCREEN MAY FLAG FALSE POSITIVES — NORMAL FOR LOW-LEVEL SYSTEM AUDIT TOOLS. VERIFY SHA-256.',
@@ -810,6 +980,59 @@ export const V4_TRANSLATIONS: Record<V4Lang, V4Dictionary> = {
       kicker: 'DOCS · FAQ',
       title: 'MODULES, SPECS & SECURITY',
       modulesTitle: '8 CORE MODULES OVERVIEW',
+      buildsTitle: 'BUILD COMPARISON',
+      buildsColumns: {
+        build: 'BUILD',
+        size: 'SIZE',
+        mode: 'FORMAT',
+        bestFor: 'BEST FOR',
+      },
+      buildsRows: [
+        {
+          id: 'compact',
+          name: 'Compact',
+          size: '1.4 MB',
+          mode: 'Portable .exe',
+          bestFor: 'Quick one-off checks or running directly from USB without installing.',
+        },
+        {
+          id: 'setup',
+          name: 'Setup',
+          size: '48.7 MB',
+          mode: 'Windows installer',
+          bestFor: 'Regular auditing, snapshot history, and desktop/menu shortcuts.',
+        },
+        {
+          id: 'winre',
+          name: 'WinRE',
+          size: '69.6 MB',
+          mode: 'Self-contained / WinPE',
+          bestFor: 'Emergency recovery, BCD and EFI checks with no external .NET runtime.',
+        },
+      ],
+      guideTitle: 'INCIDENT RESPONSE CHECKLIST',
+      guideSteps: [
+        {
+          step: '01',
+          title: 'Capture a baseline',
+          desc: 'Snapshot registry keys, services, and firewall rules in Snapshots Diff before making edits.',
+        },
+        {
+          step: '02',
+          title: 'Run the 21/21 scanner',
+          desc: 'Audit startup vectors, scheduled tasks, WMI subscriptions, IFEO, and unsigned drivers.',
+        },
+        {
+          step: '03',
+          title: 'Inspect sockets, hosts & ADS',
+          desc: 'Filter unsigned outbound TCP/UDP traffic, check etc/hosts, and scan hidden $DATA streams.',
+        },
+        {
+          step: '04',
+          title: 'Remediate in Safe Mode / WinRE',
+          desc: 'If an active process blocks removal, reboot to Safe Mode or verify EFI inside WinRE.',
+        },
+      ],
       requirementsTitle: 'SYSTEM REQUIREMENTS',
       requirements: [
         'Windows 10 / Windows 11 (x64)',

@@ -23,9 +23,12 @@ export function LuxuryDownloadModal({
   const [variant, setVariant] = useState<V4Variant>('compact');
   const [downloadStarted, setDownloadStarted] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [copiedCmd, setCopiedCmd] = useState(false);
   const copyTimerRef = useRef<number | null>(null);
+  const copyCmdTimerRef = useRef<number | null>(null);
 
   const artifact = V4_ARTIFACTS[variant];
+  const verifyCommand = `Get-FileHash .\\${artifact.fileName} -Algorithm SHA256`;
 
   useEffect(() => {
     if (!isOpen) {
@@ -33,8 +36,13 @@ export function LuxuryDownloadModal({
         window.clearTimeout(copyTimerRef.current);
         copyTimerRef.current = null;
       }
+      if (copyCmdTimerRef.current !== null) {
+        window.clearTimeout(copyCmdTimerRef.current);
+        copyCmdTimerRef.current = null;
+      }
       setDownloadStarted(false);
       setCopied(false);
+      setCopiedCmd(false);
       return;
     }
     const onKey = (e: KeyboardEvent) => {
@@ -47,6 +55,7 @@ export function LuxuryDownloadModal({
   useEffect(() => {
     setDownloadStarted(false);
     setCopied(false);
+    setCopiedCmd(false);
   }, [variant]);
 
   if (!isOpen) return null;
@@ -64,6 +73,22 @@ export function LuxuryDownloadModal({
     copyTimerRef.current = window.setTimeout(() => {
       setCopied(false);
       copyTimerRef.current = null;
+    }, SHA_COPY_FEEDBACK_MS);
+  };
+
+  const handleCopyCmd = async () => {
+    try {
+      await navigator.clipboard.writeText(verifyCommand);
+    } catch {
+      return;
+    }
+    if (copyCmdTimerRef.current !== null) {
+      window.clearTimeout(copyCmdTimerRef.current);
+    }
+    setCopiedCmd(true);
+    copyCmdTimerRef.current = window.setTimeout(() => {
+      setCopiedCmd(false);
+      copyCmdTimerRef.current = null;
     }, SHA_COPY_FEEDBACK_MS);
   };
 
@@ -153,6 +178,31 @@ export function LuxuryDownloadModal({
             >
               {copied ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
               <span>{copied ? t.modal.copied : t.modal.copy}</span>
+            </button>
+          </div>
+        </div>
+
+        {/* 1-click PowerShell SHA-256 verification command */}
+        <div className="mt-4">
+          <div className="font-mono text-[10px] tracking-[0.2em] text-[#A3A3A3] mb-2">
+            {t.modal.verifyCmdLabel}
+          </div>
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3 border border-[#262626] bg-[#0A0A0A] px-3 py-2.5">
+            <code className="font-mono text-[10px] leading-relaxed text-[#D4D4D4] break-all flex-1">
+              {verifyCommand}
+            </code>
+            <button
+              type="button"
+              onClick={handleCopyCmd}
+              aria-label={copiedCmd ? t.modal.copiedCmd : t.modal.copyCmd}
+              className={`inline-flex min-h-[44px] sm:min-h-[36px] items-center justify-center gap-1.5 border px-3 py-1.5 font-mono text-[10px] tracking-[0.12em] whitespace-nowrap shrink-0 cursor-pointer transition-colors duration-150 ${
+                copiedCmd
+                  ? 'border-[#FFFFFF] bg-[#FFFFFF] text-[#000000] font-semibold'
+                  : 'border-[#404040] text-[#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#000000]'
+              }`}
+            >
+              {copiedCmd ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
+              <span>{copiedCmd ? t.modal.copiedCmd : t.modal.copyCmd}</span>
             </button>
           </div>
         </div>

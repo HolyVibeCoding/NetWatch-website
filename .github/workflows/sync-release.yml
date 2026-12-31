@@ -1,0 +1,36 @@
+name: Sync Release & SHA-256
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Sync latest NetWatch release metadata
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/sync-release.mjs
+
+      - name: Commit updated release metadata
+        run: |
+          if git diff --quiet src/utils/luxuryMotion.ts index.html; then
+            echo "Release metadata is already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/utils/luxuryMotion.ts index.html
+          git commit -m "chore(release): sync latest NetWatch release and SHA-256"
+          git push

@@ -83,7 +83,7 @@ bun run preview
 
 ## Що оновлювати при нових релізах або зміні домену
 
-1. **Новий реліз `.exe` і `SHA-256`**: оновіть `V4_RELEASE_TAG`, `V4_RELEASE_URL`, `V4_ARTIFACTS` (назви, розміри, дати, посилання та точні хеші `SHA-256`) у `src/utils/luxuryMotion.ts` та версію у `index.html`.
+1. **Новий реліз `.exe` і `SHA-256`**: запустіть `bun run sync:release` (або `bun run sync:release -- --dry-run` для перевірки без запису) або ручний workflow `.github/workflows/sync-release.yml` на GitHub Actions. Скрипт `scripts/sync-release.mjs` сам підтягне останній тег, розміри, дату та `SHA256SUMS.txt` у `src/utils/luxuryMotion.ts` і `index.html`.
 2. **Власний домен замість GitHub Pages**: замініть `https://holyvibecoding.github.io/NetWatch-website` у файлах:
    - `index.html`
    - `public/robots.txt`
